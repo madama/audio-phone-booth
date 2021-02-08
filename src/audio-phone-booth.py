@@ -57,7 +57,6 @@ def printKey(key):
             mixer.music.stop()
         track = ""
     elif key=="Volume":
-        print("Volume UP")
         volume = mixer.music.get_volume()
         if volume < 1:
             mixer.music.set_volume(volume + 0.1)

@@ -4,7 +4,7 @@
 Ovviamente serve il telefono di Swisscom, ma oltre a quello servono i seguenti componenti, qui si fa riferimento a Distrelec come fornitore.
 
 * 1 [Raspberry PI 3 Model B+](https://www.distrelec.ch/en/raspberry-pi-model-1gb-ram-raspberry-pi-raspberry-pi-3b/p/30109158?mainId=30037321)
-* 10 [Jumper Wires, Male to Female](https://www.distrelec.ch/en/jumper-wire-male-to-female-pack-of-10-pieces-150-mm-multicoloured-rnd-components-rnd-255-00013/p/30115111)
+* 1 [10 Jumper Wires, Male to Female](https://www.distrelec.ch/en/jumper-wire-male-to-female-pack-of-10-pieces-150-mm-multicoloured-rnd-components-rnd-255-00013/p/30115111)
 * 1 [Mono Jack Connector 3.5mm](https://www.distrelec.ch/en/mono-jack-connector-black-mm-male-rnd-connect-rnd-205-00618/p/30090513)
 * 1 [Modular Jack](https://www.distrelec.ch/en/modular-jack-bel-stewart-ss-6444-nf/p/14269430)
 * 1 [alimentatore Micro-USB da 2.5/3A](https://www.distrelec.ch/en/usb-power-supply-for-raspberry-pi-5vdc-5a-raspberry-pi-t5989dv/p/30134465) o un power bank USB
@@ -110,3 +110,19 @@ Aprite il connettore audio svitandolo, saldare un cavo a due fili, saldare all'a
 Trovate una posizione a voi comoda per posizionare il RaspberryPI (possibilmente in una sua cover)
 <p align="center"><img src="images/assemblaggio_finale_2.jpg" alt="Assemblaggio Finale"/></p>
 <p align="center"><img src="images/assemblaggio_finale.jpg" alt="Assemblaggio Finale"/></p>
+
+
+## Amplificatore
+Per avere un audio con il volume più alto acquistare anche
+
+* 1 [Adafruit 3W Class D Amplifier](https://www.distrelec.ch/en/3w-class-amplifier-adafruit-3006/p/30129201)
+* 1 [10 Jumper Wire, Female to Female](https://www.distrelec.ch/en/jumper-wire-female-to-female-pack-of-10-pieces-150-mm-black-rnd-components-rnd-255-00010/p/30115108)
+
+Maggiori informazioni per l'assemblaggio e setup possono essere trovate [qui](https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/overview)
+
+Installare il software di base
+```
+curl -sS https://raw.githubusercontent.com/adafruit/Raspberry-Pi-Installer-Scripts/master/i2samp.sh | bash
+```
+
+
