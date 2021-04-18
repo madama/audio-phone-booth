@@ -33,6 +33,8 @@ network={
 }
 ```
 e poi create un altro file (vuoto) chiamato *ssh*, questo abiliterà il servizio SSH sin dal primo avvio.
+Entrambi i file vanno creati nella root directory della partizione FAT32 (nome "boot").
+
 Inserite la SD nel RaspberryPI e dategli la corretta alimentazione.
 
 ### Setup software e dipendenze
