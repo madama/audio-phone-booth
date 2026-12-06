@@ -4,7 +4,7 @@ from pygame import mixer
 from pathlib import Path
 import os, random, time
 
-AUDIO_PATH = "/home/pi/audio/Audio"
+AUDIO_PATH = "/home/pi/audio/Audio/"
 AUDIO_NOT_FOUND_PATH = "/home/pi/audio/NOT_FOUND/"
 AUDIO_EXTENSION = ".mp3"
 
@@ -16,13 +16,14 @@ KEYPAD = [
     ["Left", "4", "Right", "5", "6"]
 ]
 
-ROW_PINS = [4, 14, 15, 17, 18]
-COL_PINS = [22, 23, 24, 25, 8]
+COL_PINS = [4, 14, 15, 17, 18]
+ROW_PINS = [22, 23, 24, 25, 8]
 
 factory = rpi_gpio.KeypadFactory()
 
 keypad = factory.create_keypad(keypad=KEYPAD, row_pins=ROW_PINS, col_pins=COL_PINS)
 mixer.init()
+mixer.music
 
 print("Init done!")
 print("Waiting for keys...")
@@ -30,15 +31,17 @@ print("Waiting for keys...")
 track = ""
 
 def playAudio(audioFile):
-    if mixer.muxis.get_busy:
-        mixer.music.stop
+    if mixer.music.get_busy():
+        mixer.music.stop()
     print("Playing {}".format(audioFile))
-    if not Path(audioFile).is_file:
+    if not Path(audioFile).is_file():
         files = os.listdir(AUDIO_NOT_FOUND_PATH)
-        notFoundTrack = random.randrange(0, len(files))
-        playAudio(notFoundTrack)
-    mixer.music.load(audioFile)
-    mixer.music.play()
+        notFoundTrack = files[random.randrange(0, len(files))]
+        playAudio(AUDIO_NOT_FOUND_PATH+notFoundTrack)
+    else:
+        mixer.music.load(audioFile)
+        mixer.music.set_volume(1.0)
+        mixer.music.play()
 
 
 def printKey(key):
@@ -49,7 +52,8 @@ def printKey(key):
         track = ""
     elif key=="*":
         print("Reset")
-        mixer.music.stop
+        if mixer.music.get_busy():
+            mixer.music.stop()
         track = ""
     else:
         track += key
