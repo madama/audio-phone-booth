@@ -4,13 +4,16 @@
 Ovviamente serve il telefono di Swisscom, ma oltre a quello servono i seguenti componenti, qui si fa riferimento a Distrelec come fornitore.
 
 * 1 [Raspberry PI 3 Model B+](https://www.distrelec.ch/en/raspberry-pi-model-1gb-ram-raspberry-pi-raspberry-pi-3b/p/30109158?mainId=30037321)
-* 10 [Jumper Wires, Male to Female](https://www.distrelec.ch/en/jumper-wire-male-to-female-pack-of-10-pieces-150-mm-multicoloured-rnd-components-rnd-255-00013/p/30115111)
+* 1 [10 Jumper Wires, Male to Female](https://www.distrelec.ch/en/jumper-wire-male-to-female-pack-of-10-pieces-150-mm-multicoloured-rnd-components-rnd-255-00013/p/30115111)
 * 1 [Mono Jack Connector 3.5mm](https://www.distrelec.ch/en/mono-jack-connector-black-mm-male-rnd-connect-rnd-205-00618/p/30090513)
 * 1 [Modular Jack](https://www.distrelec.ch/en/modular-jack-bel-stewart-ss-6444-nf/p/14269430)
 * 1 [alimentatore Micro-USB da 2.5/3A](https://www.distrelec.ch/en/usb-power-supply-for-raspberry-pi-5vdc-5a-raspberry-pi-t5989dv/p/30134465) o un power bank USB
 * 1 [MicroSD](https://www.distrelec.ch/en/microsdhc-card-16gb-uhs-kingston-shop-sdcs-16gbsp/p/30117493)
 * 1 [chiavetta USB](https://www.distrelec.ch/en/usb-stick-datatraveler-106-16gb-usb-gen-usb-kingston-shop-dt106-16gb/p/30146164) per i file audio
 * 1 [Case](https://www.distrelec.ch/en/plastic-housing-black-raspberry-pi-rpi-case-blk-rb-case-04b/p/30037321)
+* 1 [Adafruit 3W Class D Amplifier](https://www.distrelec.ch/en/3w-class-amplifier-adafruit-3006/p/30129201)
+* 1 [10 Jumper Wire, Female to Female](https://www.distrelec.ch/en/jumper-wire-female-to-female-pack-of-10-pieces-150-mm-black-rnd-components-rnd-255-00010/p/30115108)
+
 
 ## Installazione
 ### Audio files
@@ -19,7 +22,7 @@ Nella chiavetta USB vanno create due directory:
 * *NOT_FOUND*: qui andranno dei file MP3 che saranno eseguiti nel caso di 'file audio non trovato'.
 
 ### Sistema Operativo
-Partire con una installazione di [Raspbian](https://www.raspberrypi.org/downloads/raspbian/) in versione Lite (dettagli per l'installazione [qui](https://www.raspberrypi.org/documentation/installation/installing-images/README.md)).
+Partire con una installazione di [Raspbian](https://www.raspberrypi.org/software/operating-systems/#raspberry-pi-os-32-bit) in versione Lite (dettagli per l'installazione [qui](https://www.raspberrypi.org/documentation/installation/installing-images/README.md)).
 
 ### Configurare WiFi
 Al primo boot è più facile connetterla ad un monitor e tastiera. Se non li avete potete configurare il WiFi direttamente dalla SD, create un file *wpa_supplicant.conf*
@@ -74,6 +77,16 @@ crontab -e
 sudo halt
 ```
 
+### Versione con amplificatore
+
+Maggiori informazioni per l'assemblaggio e setup possono essere trovate [qui](https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/overview)
+
+* installare il software di base
+```
+curl -sS https://raw.githubusercontent.com/adafruit/Raspberry-Pi-Installer-Scripts/master/i2samp.sh | bash
+```
+
+
 ## Preparazione telefono
 <p align="center"><img src="images/telefono_1.jpg" alt="Telefono completa"/></p>
 
@@ -99,6 +112,10 @@ La tabella sopra rappresenta la matrice per i tasti del telefono
 Prendere il mazzetto da 10 cavi  maschio-femmina e connetterli seguendo lo tabella vista sopra (per facilità seguite i colori riportati).
 <p align="center"><img src="images/raspberry_cablato.jpg" alt="RaspberryPI Cablato"/></p>
 <p align="center"><img src="images/cablaggio.jpg" alt="Cablaggio"/></p>
+Se si sta assemblando la versione con amplificatore osservare la seguente tabella per la connessione dell'amplificatore con il RaspberryPI
+<p align="center"><img src="images/mapping_amplifier.png" alt="Amplifier Mapping Table"/></p>
+in questo caso il connettore RJ11 andrà saldato con il cavo che è collegato all'amplificatore (e quindi saltare il paragrafo "Connessione audio")
+<p align="center"><img src="images/cablaggio_amplifier.jpg" alt="Cablaggio con amplificatore"/></p>
 Una volta verificato il corretto funzionamento potete anche fissare il cablaggio con della colla a caldo per evitare che si possano muovere o per permettervi di staccarli e riattacarli facilmente.
 <p align="center"><img src="images/cablaggio_colla.jpg" alt="Cablaggio"/></p>
 
@@ -112,3 +129,5 @@ Aprite il connettore audio svitandolo, saldare un cavo a due fili, saldare all'a
 Trovate una posizione a voi comoda per posizionare il RaspberryPI (possibilmente in una sua cover)
 <p align="center"><img src="images/assemblaggio_finale_2.jpg" alt="Assemblaggio Finale"/></p>
 <p align="center"><img src="images/assemblaggio_finale.jpg" alt="Assemblaggio Finale"/></p>
+
+

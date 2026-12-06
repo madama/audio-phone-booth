@@ -16,7 +16,7 @@ KEYPAD = [
     ["Left", "4", "Right", "5", "6"]
 ]
 
-COL_PINS = [4, 14, 15, 17, 18]
+COL_PINS = [4, 14, 15, 17, 27]
 ROW_PINS = [22, 23, 24, 25, 8]
 
 factory = rpi_gpio.KeypadFactory()
@@ -26,6 +26,7 @@ mixer.init()
 mixer.music
 
 print("Init done!")
+print("Initial volume is ", mixer.music.get_volume())
 print("Waiting for keys...")
 
 track = ""
@@ -40,7 +41,7 @@ def playAudio(audioFile):
         playAudio(AUDIO_NOT_FOUND_PATH+notFoundTrack)
     else:
         mixer.music.load(audioFile)
-        mixer.music.set_volume(1.0)
+        mixer.music.set_volume(0.2)
         mixer.music.play()
 
 
@@ -55,6 +56,14 @@ def printKey(key):
         if mixer.music.get_busy():
             mixer.music.stop()
         track = ""
+    elif key=="Volume":
+        print("Volume UP")
+        volume = mixer.music.get_volume()
+        if volume < 1:
+            mixer.music.set_volume(volume + 0.1)
+            print("Increasing volume from {} to {}".format(volume,  mixer.music.get_volume()))
+        else:
+            print("Volume already at max!")
     else:
         track += key
         print("track: ", track)
